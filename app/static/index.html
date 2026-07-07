@@ -1,0 +1,91 @@
+<!-- app/static/index.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastAPI ChatGPT ChatBot</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <h1>FastAPI ChatGPT 챗봇 앱</h1>
+            <p>오른쪽 아래 챗봇 버튼을 눌러 질문을 입력하세요.</p>
+            <p class="notice">API 키가 없으면 데모 모드로 동작하고, API 키를 설정하면 실제 ChatGPT 응답을 받습니다.</p>
+        </section>
+    </main>
+
+    <!-- 챗봇 열기 버튼 -->
+    <button id="chatIcon" class="chat-icon" type="button" aria-label="챗봇 열기">
+        💬
+    </button>
+
+    <!-- 챗봇 모달 -->
+    <section id="chatModal" class="chat-modal hidden" aria-label="챗봇 대화창">
+        <!-- 상단 헤더 -->
+        <header class="chat-header">
+            <strong>ChatGPT ChatBot</strong>
+            <div class="header-buttons">
+                <!-- [추가] 설정 패널 토글 버튼 -->
+                <button id="toggleSettings" class="header-icon-button" type="button" aria-label="설정 열기" title="설정">⚙️</button>
+                <!-- [추가] 대화 초기화 버튼 -->
+                <button id="clearChat" class="header-icon-button" type="button" aria-label="대화 초기화" title="대화 초기화">🗑️</button>
+                <button id="closeChat" class="close-button" type="button" aria-label="챗봇 닫기">×</button>
+            </div>
+        </header>
+
+        <!-- [추가] 설정 패널 (기본 숨김) -->
+        <div id="settingsPanel" class="settings-panel hidden">
+            <!-- System Instruction -->
+            <div class="setting-group">
+                <label for="systemInstruction">System Instruction</label>
+                <textarea id="systemInstruction" rows="3" placeholder="챗봇의 역할과 답변 스타일을 지정하세요.&#10;예: 너는 파이썬 전문가 AI이다. 코드 예시와 함께 설명해라.">너는 한국어로 친절하고 정확하게 답변하는 FastAPI 기반 ChatGPT 챗봇이다.</textarea>
+            </div>
+
+            <!-- 모델 선택 -->
+            <div class="setting-group">
+                <label for="modelSelect">Model</label>
+                <select id="modelSelect">
+                    <option value="gpt-4o-mini" selected>gpt-4o-mini</option>
+                    <option value="gpt-4o">gpt-4o</option>
+                    <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+                    <option value="gpt-4.1-nano">gpt-4.1-nano</option>
+                </select>
+            </div>
+
+            <!-- Temperature -->
+            <div class="setting-group">
+                <label for="temperatureRange">Temperature: <span id="temperatureValue">0.7</span></label>
+                <input id="temperatureRange" type="range" min="0" max="1" step="0.1" value="0.7" />
+            </div>
+
+            <!-- Top P -->
+            <div class="setting-group">
+                <label for="topPRange">Top P: <span id="topPValue">1.0</span></label>
+                <input id="topPRange" type="range" min="0" max="1" step="0.05" value="1" />
+            </div>
+
+            <!-- Max Output Tokens -->
+            <div class="setting-group">
+                <label for="maxTokensInput">Max Output Tokens</label>
+                <input id="maxTokensInput" type="number" min="1" max="16384" value="2048" placeholder="최대 16384" />
+            </div>
+
+            <!-- 설정 패널 안내 -->
+            <p class="settings-hint">설정을 변경하면 다음 메시지부터 적용됩니다.</p>
+        </div>
+
+        <!-- 대화 메시지 영역 -->
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <!-- 입력 폼 -->
+        <form id="chatForm" class="chat-form">
+            <input id="messageInput" class="chat-input" type="text" placeholder="질문을 입력하세요." autocomplete="off" />
+            <button class="send-button" type="submit">전송</button>
+        </form>
+    </section>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

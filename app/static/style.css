@@ -1,0 +1,292 @@
+/* app/static/style.css */
+/* ------------------------------------------------------------ */
+/* [수정] 설정 패널 UI 스타일 추가                                  */
+/* ------------------------------------------------------------ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    background: #f5f7fb;
+    color: #222;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+.hero {
+    width: min(720px, 100%);
+    padding: 40px;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0 0 16px;
+    font-size: 36px;
+}
+
+.hero p {
+    margin: 8px 0;
+    line-height: 1.6;
+    color: #555;
+}
+
+.notice {
+    font-size: 14px;
+    color: #0b6bcb;
+}
+
+/* ── 챗봇 열기 버튼 ── */
+.chat-icon {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: 50%;
+    background: #0d6efd;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(13, 110, 253, 0.35);
+}
+
+.chat-icon:hover {
+    background: #0959cf;
+}
+
+/* ── 챗봇 모달 ── */
+.chat-modal {
+    position: fixed;
+    right: 24px;
+    bottom: 104px;
+    width: min(420px, calc(100vw - 48px));
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+.hidden {
+    display: none;
+}
+
+/* ── 모달 헤더 ── */
+.chat-header {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: #0d6efd;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+/* [추가] 헤더 오른쪽 버튼 그룹 */
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* [추가] 헤더 아이콘 버튼 (설정, 초기화) */
+.header-icon-button {
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: background 0.15s;
+}
+
+.header-icon-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.close-button {
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ========================================================= */
+/* [추가] 설정 패널                                           */
+/* ========================================================= */
+.settings-panel {
+    padding: 14px 16px;
+    background: #f0f4ff;
+    border-bottom: 1px solid #d6e0f0;
+    overflow-y: auto;
+    max-height: 320px;
+    flex-shrink: 0;
+}
+
+/* 설정 항목 그룹 */
+.setting-group {
+    margin-bottom: 12px;
+}
+
+.setting-group:last-of-type {
+    margin-bottom: 4px;
+}
+
+.setting-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 4px;
+}
+
+/* System Instruction 텍스트 영역 */
+.setting-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.setting-group textarea:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+/* 셀렉트 박스 */
+.setting-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+.setting-group select:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+/* 슬라이더 (range) */
+.setting-group input[type="range"] {
+    width: 100%;
+    accent-color: #0d6efd;
+}
+
+/* 숫자 입력 */
+.setting-group input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.setting-group input[type="number"]:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+/* 설정 패널 하단 안내 */
+.settings-hint {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: #6b7280;
+    text-align: center;
+}
+
+/* ── 대화 메시지 영역 ── */
+.chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+.message {
+    max-width: 82%;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 14px;
+}
+
+.message.user {
+    margin-left: auto;
+    background: #0d6efd;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.message.assistant {
+    margin-right: auto;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #e5e7eb;
+    border-bottom-left-radius: 4px;
+}
+
+/* ── 입력 폼 ── */
+.chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+.send-button {
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    background: #0d6efd;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.send-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
